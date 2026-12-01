@@ -18,6 +18,10 @@
 > - the only remaining schema difference is the `FiatLiquidityAuthorityActivation` table, a DBA action by design and not needed in legacy mode.
 >
 > **Still open below:** the environment variables, the scheduler's Redis requirement, how the chain will run on Render, and the open questions. Backend #426 adds `scripts/list-stranded-disputes.js` (read only) for the disputed-trades check.
+>
+> **Rehearsed again, 1 Dec, on what `main` will be.** That is #423 with #424, #425, #426, #417 (product photos) and #419 (till cash sales) merged.
+> - **The release:** all 32 steps ran from the live schema, with the same single remaining difference (the activation table).
+> - **The test suite, without a database:** it failed no suite that #423 alone does not, and it added 66 passing tests.
 
 Production runs `48c17ab` (deployed 15 Oct 2026). This release takes it to `9f3dc0e4`, the head of `fix/portal-integration-faults`, which is what `main` will be once #421, #422 and #423 merge. That is 586 commits. On the database side there are **27 changes**: one enum value, nine new tables, new columns or constraints on sixteen existing tables, and one data backfill. Thirteen new installers and two changed ones carry them, and `npm run release` grows from 18 commands to a guard plus 32 commands.
 
