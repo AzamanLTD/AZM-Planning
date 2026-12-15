@@ -26,7 +26,7 @@ Status: FIXED = a PR is open or merged; OPEN = not fixed in this sweep.
 | 4 | Friend chat | A conversation with no messages was a blank ground; a failed first load looked identical to empty. | WhatsApp and Airbnb messages say "no messages yet" and invite a first one | FIXED #327 |
 | 5 | Chat list | "My story" label overflowed its fixed 16dp slot at 1.3x text (debug stripe in tests, clipped baseline on a phone). | WhatsApp clamps status labels | FIXED (story rail PR) |
 | 6 | Chat list | First load showed a bare spinner. The Rive loader is wired into 2 files; 153 files with 235 uses draw a plain spinner. | Uber Eats and Revolut use a branded loader or skeleton | FIXED for the chat list (loader PR); rest OPEN |
-| 7 | Every frame screen | The two-tone frame back button uses `HugeIconsSolid.arrowLeft01`, which draws a filled triangle; the Fuel entrance and most other headers use the stroke chevron. Two back-arrow languages. | Uber, Airbnb, Uber Eats: one thin chevron | OPEN: changing it moves goldens (hub, profile, money stage); needs one Linux golden regeneration |
+| 7 | Back buttons | The two-tone frame back button is `HugeIconsSolid.arrowLeft01` (a filled triangle in a round button, matching the frame's other solid header icons); the Fuel entrance and other headers use the stroke chevron. 12 solid uses, 14 stroke uses of the same glyph in `lib`. Two back-arrow languages in one app. | Uber, Airbnb, Uber Eats: one thin chevron | OPEN: a design decision, not a bug. The frame's solid-in-circle header may be deliberate; pick one and apply it app-wide, with a Linux golden regeneration (hub, profile, money stage) |
 | 8 | Home, 360x640 at 1.3x | The "Recent" pill sits on top of the reminder card; the reminder title is cut to "Your reminders wil...". The large-text sheet exists for the card, but the pill overlap is a real collision. | Cash App and Revolut home keep the lower pill clear of content | OPEN: Home layout is hand-tuned (home_fit); needs an on-device check before touching |
 | 9 | Marketplace entrances (Eat, Shop, Stay, Ride) | All four open the same marketplace shell. With the porthole row hidden the upper tone has roughly 100px of empty white (or black) under the search field, and the vertical is told only by one chip. No vertical identity, no hero. | Uber Eats has a hero per cuisine, Airbnb a category header, Uber a service picker | OPEN: `lib/marketplace/portholes/` is owned by another agent; reported, not touched |
 | 10 | Marketplace empty state | "No businesses found: be the first to register here" with a clip-art emoji image. Honest but off-brand and says nothing about the vertical. | Uber Eats "no restaurants near you" with a map prompt | OPEN |
@@ -59,7 +59,7 @@ plus the story rail and loader PRs.
 
 ## Next, in order
 
-1. Row 7 (one back chevron) with the Linux golden regeneration, then row 14 surface by surface starting with the chat list.
+1. Row 7 (one back chevron, needs a design call first) with the Linux golden regeneration, then row 14 surface by surface starting with the chat list.
 2. Row 9 once the porthole work lands: each entrance needs its own hero and an empty band that is not empty.
 3. Row 15 and 16: a single press widget and a single route family applied behind a lint, so new code cannot regress.
 4. Row 6: replace the remaining page-level spinners with the Rive loader or a skeleton.
